@@ -17,4 +17,5 @@ export interface Repo {
   stargazers_count: number;
   forks_count: number;
   language: string | null;
+  html_url: string;
 }

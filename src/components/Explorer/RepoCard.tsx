@@ -1,12 +1,14 @@
 import type { Repo } from '../../services/types';
 
 export const RepoCard = ({ repo }: { repo: Repo }) => (
-  <div className="glass-panel hover-card" style={{
+  <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="glass-panel hover-card" style={{
     padding: '1.5rem',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
-    minHeight: '160px'
+    minHeight: '160px',
+    textDecoration: 'none',
+    color: 'inherit'
   }}>
     <h3 style={{ margin: '0 0 1rem 0', fontSize: '1.3rem', fontWeight: 600, wordBreak: 'break-word', color: '#e2e8f0' }}>{repo.name}</h3>
     
@@ -23,5 +25,5 @@ export const RepoCard = ({ repo }: { repo: Repo }) => (
         </span>
       )}
     </div>
-  </div>
+  </a>
 );

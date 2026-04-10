@@ -37,6 +37,7 @@ const mapRepo = (apiRepo: any): Repo => {
     stargazers_count: apiRepo.stargazers_count || 0,
     forks_count: apiRepo.forks_count || 0,
     language: apiRepo.language || null,
+    html_url: apiRepo.html_url || '',
   };
 };
 
