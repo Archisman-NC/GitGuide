@@ -10,7 +10,8 @@ export const RepoCard = ({ repo }: { repo: Repo }) => (
     textDecoration: 'none',
     color: 'inherit'
   }}>
-    <h3 style={{ margin: '0 0 1rem 0', fontSize: '1.3rem', fontWeight: 600, wordBreak: 'break-word', color: '#e2e8f0' }}>{repo.name}</h3>
+    <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.3rem', fontWeight: 600, wordBreak: 'break-word', color: '#e2e8f0' }}>{repo.name}</h3>
+    {repo.description && <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem', flex: 1, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical' }}>{repo.description}</p>}
     
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem', fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: 'auto' }}>
       <span style={{ background: 'rgba(255,255,255,0.05)', padding: '0.4rem 0.8rem', borderRadius: '20px', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>

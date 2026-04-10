@@ -34,6 +34,7 @@ const mapRepo = (apiRepo: any): Repo => {
   return {
     id: apiRepo.id,
     name: apiRepo.name,
+    description: apiRepo.description || null,
     stargazers_count: apiRepo.stargazers_count || 0,
     forks_count: apiRepo.forks_count || 0,
     language: apiRepo.language || null,
