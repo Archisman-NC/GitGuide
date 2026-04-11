@@ -4,6 +4,7 @@ import { UserList } from '../components/Users/UserList';
 import { Loader } from '../components/State/Loader';
 import { ErrorState } from '../components/State/ErrorState';
 import { EmptyState } from '../components/State/EmptyState';
+import { FiSearch, FiUserX } from 'react-icons/fi';
 
 export const Home = () => {
   const { status, data, error, actions } = useUsers();
@@ -18,10 +19,10 @@ export const Home = () => {
       </div>
 
       <div style={{ minHeight: '300px' }}>
-        {status === 'idle' && <EmptyState message="Ready to discover. Search for a GitHub handle to begin." icon="🔍" />}
+        {status === 'idle' && <EmptyState message="Ready to discover. Search for a GitHub handle to begin." icon={<FiSearch />} />}
         {status === 'loading' && <Loader />}
         {status === 'error' && error && <ErrorState message={error.message} />}
-        {status === 'success' && data.length === 0 && <EmptyState message="No explorers found matching that query." icon="👻" />}
+        {status === 'success' && data.length === 0 && <EmptyState message="No explorers found matching that query." icon={<FiUserX />} />}
         {status === 'success' && data.length > 0 && <UserList users={data} />}
       </div>
     </div>

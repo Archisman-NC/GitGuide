@@ -5,6 +5,8 @@ import { RepoList } from '../components/Explorer/RepoList';
 import { Loader } from '../components/State/Loader';
 import { ErrorState } from '../components/State/ErrorState';
 import { EmptyState } from '../components/State/EmptyState';
+import { FiRadio } from 'react-icons/fi';
+import { MdOutlineSpaceBar } from 'react-icons/md';
 
 export const UserRepos = () => {
   const { username } = useParams<{ username: string }>();
@@ -46,20 +48,20 @@ export const UserRepos = () => {
             onChange={(e) => actions.setSortCriteria(e.target.value as any)}
             style={{ width: '100%', paddingRight: '2.5rem' }}
           >
-            <option value="stars">⭐ Sort by Stars</option>
-            <option value="forks">🍴 Sort by Forks</option>
-            <option value="name">🔤 Sort by Name</option>
+            <option value="stars">Sort by Stars</option>
+            <option value="forks">Sort by Forks</option>
+            <option value="name">Sort by Name</option>
           </select>
           <span style={{ position: 'absolute', right: '1.2rem', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>▼</span>
         </div>
       </div>
 
-      {status === 'idle' && <EmptyState message="Calibrating radar for orbit..." icon="📡" />}
+      {status === 'idle' && <EmptyState message="Calibrating radar for orbit..." icon={<FiRadio />} />}
       {status === 'loading' && <Loader />}
       {status === 'error' && error && <ErrorState message={error.message} />}
       
       {status === 'success' && sortedRepos.length === 0 && (
-        <EmptyState message="No repositories match the specified filters." icon="🌌" />
+        <EmptyState message="No repositories match the specified filters." icon={<MdOutlineSpaceBar />} />
       )}
       {status === 'success' && sortedRepos.length > 0 && (
         <RepoList repos={sortedRepos} />
